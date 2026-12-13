@@ -1,0 +1,69 @@
+{
+  "_comment": "TMEM163 40 ns worked example. Copy, then edit paths/parameters for a new system. All relative paths are resolved against this file's directory.",
+  "output_dir": "/Users/hecongbei/Desktop/HIF3A/临床相关性分析/通道蛋白/output/channel_pore_metrics",
+  "reference": {
+    "gro": "/Users/hecongbei/Desktop/HIF3A/临床相关性分析/通道蛋白/TMEM163_NI/gromacs/step6.6_equilibration.gro",
+    "n_protein_atoms": 6308,
+    "n_chains": 2,
+    "ca_selection": "name CA",
+    "membrane_normal": "z",
+    "membrane_center_A": 54.0
+  },
+  "mole": {
+    "root": "/Users/hecongbei/Desktop/通道蛋白/channel_MD",
+    "glob": "mole_channels_TMEM163_*",
+    "tunnels_xml": "xml\\tunnels.xml"
+  },
+  "systems": [
+    {
+      "label": "Ni",
+      "gro": "/Users/hecongbei/Desktop/HIF3A/临床相关性分析/通道蛋白/TMEM163_NI/gromacs/step6.6_equilibration.gro",
+      "xtc": "/Users/hecongbei/Desktop/HIF3A/临床相关性分析/通道蛋白/TMEM163_NI/gromacs/full_trace_40ns_TMEM163_Ni.xtc",
+      "mole_dir": "/Users/hecongbei/Desktop/通道蛋白/channel_MD/mole_channels_TMEM163_NI_40ns",
+      "n_ion": 34,
+      "ion_start": 24834
+    },
+    {
+      "label": "NaCl",
+      "gro": "/Users/hecongbei/Desktop/HIF3A/临床相关性分析/通道蛋白/charmm-gui-TMEM163_0.3NaCl/charmm-gui-9706114450/gromacs/step6.6_equilibration.gro",
+      "xtc": "/Users/hecongbei/Desktop/HIF3A/临床相关性分析/通道蛋白/charmm-gui-TMEM163_0.3NaCl/charmm-gui-9706114450/gromacs/full_trace_40ns_TMEM163_0.3NaCl.xtc",
+      "mole_dir": "/Users/hecongbei/Desktop/通道蛋白/channel_MD/mole_channels_TMEM163_NaCl_40ns",
+      "n_ion": 0
+    }
+  ],
+  "probe": {
+    "vdw": {"C": 1.70, "N": 1.55, "O": 1.52, "S": 1.80, "P": 1.80, "H": 1.20},
+    "k_neighbors": 12,
+    "cap_A": 5.5,
+    "step_A": 0.7,
+    "half_A": 3.0,
+    "grid_A": 0.5,
+    "lining_extra_A": 3.5,
+    "bn_slab_A": 2.0,
+    "core_A": 12.0,
+    "vest_outer_A": 24.0,
+    "hydropathy_gt": 0.5,
+    "polarity_lt": 10.0,
+    "zbin_A": 0.8,
+    "open_radius_A": 1.40,
+    "bare_radius_A": 0.69,
+    "hydrated_radius_A": 3.46
+  },
+  "scales": {
+    "keys": ["Hydropathy", "Polarity", "Charge", "Ionizable", "NumNegatives", "Hydrophobicity", "LogP", "Mutability"],
+    "acidic": ["ASP", "GLU"],
+    "his": ["HSD", "HIS", "HSE", "HSP"],
+    "n_resample": 100,
+    "min_z_span_A": 25.0,
+    "membrane_midplane_window_A": 4.0,
+    "tilt_max": 0.55,
+    "kmeans_seed": 7,
+    "n_pores": 2
+  },
+  "instant_pdb": {
+    "times_ns": [0, 10, 20, 30, 40],
+    "dir": "instant_pdb",
+    "chain_template_pdb": "/Users/hecongbei/Desktop/HIF3A/临床相关性分析/通道蛋白/TMEM163_NI/gromacs/TMEM163_protein_NI/protein_40ns.pdb"
+  },
+  "stats": {"n_blocks": 20, "n_boot": 5000}
+}
